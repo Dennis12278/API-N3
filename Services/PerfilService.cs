@@ -41,7 +41,9 @@ namespace DreamApi.Services
                 return null;
             }
 
-            // estatísticas ocultas pelo usuário ficam zeradas
+            // quando o usuário oculta as estatísticas, os números ficam zerados
+            bool mostrar = usuario.MostrarEstatisticas;
+
             return new PerfilPublicoDto
             {
                 Id = usuario.Id,
@@ -49,10 +51,21 @@ namespace DreamApi.Services
                 Biografia = usuario.Biografia ?? "",
                 Links = usuario.Links ?? "",
                 Avatar = usuario.Avatar,
-                Titulos = usuario.MostrarEstatisticas ? ContarTitulos(id) : 0,
+
+                Lidos = mostrar ? context.HistoricosLeitura.Count(h => h.IdUsuario == id) : 0,
+                Lendo = mostrar ? context.MarcadoresPublicacao.Count(m => m.IdUsuario == id && m.Marcador == "lendo") : 0,
+                Concluidos = mostrar ? context.MarcadoresPublicacao.Count(m => m.IdUsuario == id && m.Marcador == "concluido") : 0,
+                Titulos = mostrar ? ContarTitulos(id) : 0,
+
+                Seguidores = mostrar ? context.Seguidores.Count(s => s.IdSeguido == id) : 0,
+                Seguindo = mostrar ? context.Seguidores.Count(s => s.IdSeguidor == id) : 0,
+                Colecoes = mostrar ? ContarColecoesPublicas(id) : 0,
+                Grupos = mostrar ? ContarGrupos(id) : 0,
+
                 Publicacoes = usuario.MostrarPublicacoes ? ContarPublicacoes(id) : 0,
-                Colecoes = usuario.MostrarEstatisticas ? ContarColecoesPublicas(id) : 0,
-                Grupos = usuario.MostrarEstatisticas ? ContarGrupos(id) : 0
+                CurtidasRecebidas = mostrar
+                    ? context.ColecoesCurtidas.Count(cc => context.Colecoes.Any(c => c.Id == cc.IdColecao && c.IdUsuario == id))
+                    : 0
             };
         }
 
@@ -140,7 +153,7 @@ namespace DreamApi.Services
             return true;
         }
 
-        
+
         public int TrocarSenha(int id, TrocarSenhaDto dto)
         {
             Usuario? usuario = context.Usuarios.Find(id);
@@ -158,7 +171,7 @@ namespace DreamApi.Services
             }
             catch (FormatException)
             {
-                
+
                 return 2;
             }
 

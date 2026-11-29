@@ -8,10 +8,22 @@
         public string Biografia { get; set; } = "";
         public string Links { get; set; } = "";
         public string? Avatar { get; set; }
+
+        // leitura
+        public int Lidos { get; set; }
+        public int Lendo { get; set; }
+        public int Concluidos { get; set; }
         public int Titulos { get; set; }
-        public int Publicacoes { get; set; }
+
+        // comunidade
+        public int Seguidores { get; set; }
+        public int Seguindo { get; set; }
         public int Colecoes { get; set; }
         public int Grupos { get; set; }
+
+        // publicações
+        public int Publicacoes { get; set; }
+        public int CurtidasRecebidas { get; set; }
     }
 
     // perfil do próprio usuário (para editar)
