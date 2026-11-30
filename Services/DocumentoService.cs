@@ -58,6 +58,38 @@ namespace DreamApi.Services
                 .FirstOrDefault(d => d.Id == id);
         }
 
+        // publicação + nome e foto do autor
+        public DocumentoDetalheDto? ObterDetalhe(int id)
+        {
+            return context.Documentos
+                .AsNoTracking()
+                .Where(d => d.Id == id)
+                .Select(d => new DocumentoDetalheDto
+                {
+                    Id = d.Id,
+                    IdUsuario = d.IdUsuario,
+                    IdTipoDocumento = d.IdTipoDocumento,
+                    Titulo = d.Titulo,
+                    Conteudo = d.Conteudo,
+                    Revisado = d.Revisado,
+                    Publicado = d.Publicado,
+                    Visibilidade = d.Visibilidade,
+                    DataPublicacao = d.DataPublicacao,
+                    Capa = d.Capa,
+                    ArquivoLeitura = d.ArquivoLeitura,
+                    TipoArquivo = d.TipoArquivo,
+                    AutorNome = context.Usuarios
+                        .Where(u => u.Id == d.IdUsuario)
+                        .Select(u => u.Nome)
+                        .FirstOrDefault() ?? "",
+                    AutorAvatar = context.Usuarios
+                        .Where(u => u.Id == d.IdUsuario)
+                        .Select(u => u.Avatar)
+                        .FirstOrDefault()
+                })
+                .FirstOrDefault();
+        }
+
         public string? ValidarCapa(IFormFile? capa)
         {
             if (capa == null || capa.Length == 0)
@@ -92,7 +124,7 @@ namespace DreamApi.Services
             string pasta = Path.Combine(env.WebRootPath, "capas");
             Directory.CreateDirectory(pasta);
 
-           
+
             string nomeArquivo = Guid.NewGuid() + extensao;
 
             await using FileStream stream = File.Create(Path.Combine(pasta, nomeArquivo));
@@ -124,7 +156,7 @@ namespace DreamApi.Services
                 context.SaveChanges();
             }
             catch
-            {      
+            {
                 ApagarArquivoCapa(caminhoCapa);
                 throw;
             }

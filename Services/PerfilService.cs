@@ -32,13 +32,26 @@ namespace DreamApi.Services
         private int ContarGrupos(int id) =>
             context.GruposUsuarios.Count(g => g.IdUsuario == id);
 
-        public PerfilPublicoDto? ObterPublico(int id)
+        // idVisitante = quem está vendo (vem do token); o dono sempre vê o próprio perfil
+        public PerfilPublicoDto? ObterPublico(int id, int? idVisitante = null)
         {
             Usuario? usuario = Buscar(id);
 
             if (usuario == null)
             {
                 return null;
+            }
+
+            // perfil privado: outras pessoas veem só nome e foto
+            if (!usuario.PerfilPublico && idVisitante != id)
+            {
+                return new PerfilPublicoDto
+                {
+                    Id = usuario.Id,
+                    Nome = usuario.Nome,
+                    Avatar = usuario.Avatar,
+                    Privado = true
+                };
             }
 
             // quando o usuário oculta as estatísticas, os números ficam zerados

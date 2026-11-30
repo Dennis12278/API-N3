@@ -24,6 +24,9 @@
         // publicações
         public int Publicacoes { get; set; }
         public int CurtidasRecebidas { get; set; }
+
+        // true quando o dono deixou o perfil privado e quem vê não é ele
+        public bool Privado { get; set; }
     }
 
     // perfil do próprio usuário (para editar)

@@ -26,7 +26,7 @@ namespace DreamApi.Controllers
         [HttpGet("{id}")]
         public IActionResult Obter(int id)
         {
-            Documento? documento = documentoService.Obter(id);
+            DocumentoDetalheDto? documento = documentoService.ObterDetalhe(id);
 
             if (documento == null)
             {

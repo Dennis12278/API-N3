@@ -1,4 +1,5 @@
-﻿using DreamApi.Models;
+﻿using System.Security.Claims;
+using DreamApi.Models;
 using DreamApi.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -18,7 +19,10 @@ namespace DreamApi.Controllers
         [HttpGet("{id:int}/Publico")]
         public IActionResult Publico(int id)
         {
-            PerfilPublicoDto? perfil = perfilService.ObterPublico(id);
+            string? texto = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            int? idVisitante = int.TryParse(texto, out int idToken) ? idToken : null;
+
+            PerfilPublicoDto? perfil = perfilService.ObterPublico(id, idVisitante);
 
             return perfil == null ? NotFound() : Ok(perfil);
         }
