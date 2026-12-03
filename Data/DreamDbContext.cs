@@ -27,6 +27,10 @@ namespace DreamApi.Data
         public DbSet<Seguidor> Seguidores { get; set; }
         public DbSet<MarcadorPublicacao> MarcadoresPublicacao { get; set; }
 
+        // NOVOS
+        public DbSet<MensagemGrupo> MensagensGrupo { get; set; }
+        public DbSet<DocumentoCurtida> DocumentoCurtidas { get; set; }
+
 
         // Toda data lida do banco passa a ser marcada como UTC
         protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)

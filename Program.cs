@@ -73,6 +73,7 @@ builder.Services.AddScoped<PerfilService>();
 builder.Services.AddScoped<SeguidorService>();
 builder.Services.AddScoped<UsuarioService>();
 builder.Services.AddScoped<ArquivoLeituraService>();
+builder.Services.AddScoped<GrupoMensagemService>();
 
 builder.Services.AddOpenApi();
 
