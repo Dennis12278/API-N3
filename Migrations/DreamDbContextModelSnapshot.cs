@@ -51,6 +51,9 @@ namespace DreamApi.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Cor")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime>("Data")
                         .HasColumnType("datetime2");
 
@@ -215,6 +218,28 @@ namespace DreamApi.Migrations
                     b.ToTable("Documentos");
                 });
 
+            modelBuilder.Entity("DreamApi.Models.DocumentoCurtida", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DataCurtiu")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("IdDocumento")
+                        .HasColumnType("int");
+
+                    b.Property<int>("IdUsuario")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("DocumentoCurtidas");
+                });
+
             modelBuilder.Entity("DreamApi.Models.Grupo", b =>
                 {
                     b.Property<int>("Id")
@@ -301,6 +326,32 @@ namespace DreamApi.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("MarcadoresPublicacao");
+                });
+
+            modelBuilder.Entity("DreamApi.Models.MensagemGrupo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DataEnvio")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("IdGrupo")
+                        .HasColumnType("int");
+
+                    b.Property<int>("IdUsuario")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Texto")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("MensagensGrupo");
                 });
 
             modelBuilder.Entity("DreamApi.Models.Notificacao", b =>
