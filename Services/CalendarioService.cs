@@ -47,6 +47,7 @@ namespace DreamApi.Services
             existente.DataFim = calendario.DataFim;
             existente.Descricao = calendario.Descricao;
             existente.Detalhes = calendario.Detalhes;
+            existente.Cor = calendario.Cor;
 
             context.SaveChanges();
 
